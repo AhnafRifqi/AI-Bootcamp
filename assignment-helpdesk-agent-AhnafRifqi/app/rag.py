@@ -16,7 +16,7 @@ load_dotenv()
 
 API_KEY = os.getenv("GEMINI_API_KEY")
 EMBEDDING_MODEL = "gemini-embedding-001"
-LLM_MODEL = "gemini-flash-latest"
+LLM_MODEL = os.getenv("LLM_MODEL", "gemini-3.5-flash")
 
 _client = None
 
@@ -138,7 +138,8 @@ Jawaban:
                 contents=prompt,
             )
             return response.text.strip()
-        except Exception:
+        except Exception as e:
+            print(f"[generate_answer error attempt {attempt + 1}] {type(e).__name__}: {e}", flush=True)
             if attempt == 4:
                 return "Maaf, Layanan LLM saat ini tidak tersedia."
             wait = 2 ** attempt
